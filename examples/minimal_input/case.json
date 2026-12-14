@@ -1,0 +1,99 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "output_contract": {
+    "formats": ["svg", "png", "pdf"],
+    "editable_svg": true,
+    "tables": ["entities.csv", "relations.csv"],
+    "preserve_case_fields": true
+  },
+  "materials": ["materials.md"],
+  "schematic": {
+    "title": "合成反应关系示意图",
+    "canvas": {"width": 1400, "height": 900},
+    "groups": [
+      {
+        "id": "G_EXP",
+        "label": "实验阶段",
+        "panel": "a",
+        "parent": null,
+        "columns": 3,
+        "sources": [{"locator": "materials.md#L7", "quote": "a 为实验分组编号"}]
+      }
+    ],
+    "entities": [
+      {
+        "id": "E_SUB",
+        "label": "底物",
+        "kind": "input",
+        "group": "G_EXP",
+        "scale": 1.0,
+        "unit": "1 mmol",
+        "sources": [{"locator": "materials.md#L3,L6", "quote": "底物进入恒温反应步骤；底物用量 1 mmol"}]
+      },
+      {
+        "id": "E_CAT",
+        "label": "催化剂",
+        "kind": "actor",
+        "group": "G_EXP",
+        "scale": 0.8,
+        "unit": "",
+        "sources": [{"locator": "materials.md#L4", "quote": "催化剂参与反应步骤"}]
+      },
+      {
+        "id": "E_OUT",
+        "label": "产物",
+        "kind": "output",
+        "group": "G_EXP",
+        "scale": 1.0,
+        "unit": "",
+        "sources": [{"locator": "materials.md#L5", "quote": "反应完成后得到产物"}]
+      }
+    ],
+    "relations": [
+      {
+        "id": "C_EXP_SUB",
+        "source": "G_EXP",
+        "target": "E_SUB",
+        "type": "contains",
+        "label": "包含",
+        "sources": [{"locator": "materials.md#L7"}]
+      },
+      {
+        "id": "C_EXP_CAT",
+        "source": "G_EXP",
+        "target": "E_CAT",
+        "type": "contains",
+        "label": "包含",
+        "sources": [{"locator": "materials.md#L7"}]
+      },
+      {
+        "id": "C_EXP_OUT",
+        "source": "G_EXP",
+        "target": "E_OUT",
+        "type": "contains",
+        "label": "包含",
+        "sources": [{"locator": "materials.md#L7"}]
+      },
+      {
+        "id": "R_REACT",
+        "source": "E_SUB",
+        "target": "E_CAT",
+        "type": "sequence",
+        "label": "恒温反应",
+        "weight": 2,
+        "unit": "h",
+        "sources": [{"locator": "materials.md#L3-L6", "quote": "底物进入恒温反应步骤；反应 2 h"}]
+      },
+      {
+        "id": "R_YIELD",
+        "source": "E_CAT",
+        "target": "E_OUT",
+        "type": "sequence",
+        "label": "得到",
+        "weight": 1,
+        "unit": "",
+        "sources": [{"locator": "materials.md#L5", "quote": "反应完成后得到产物"}]
+      }
+    ]
+  }
+}

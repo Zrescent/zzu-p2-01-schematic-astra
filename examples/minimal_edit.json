@@ -1,0 +1,15 @@
+{
+  "operations": [
+    {
+      "op": "update_relation",
+      "id": "R_REACT",
+      "set": {
+        "label": "反应（恒温）",
+        "weight": 2,
+        "unit": "h"
+      }
+    }
+  ],
+  "reason": "仅修改指定关系标签；其他对象保持不变"
+}
+
